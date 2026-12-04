@@ -1,0 +1,299 @@
+/* SIGNED: the signing desk in the hero and the seals (PQ module). Theme colors only. */
+
+.hero-r:has(.sigdesk) .scene-glow {
+  display: none;
+}
+.hero-r .sigdesk.vis-fit {
+  position: relative;
+  inset: auto;
+  width: 100%;
+}
+.sigdesk .pwin {
+  max-width: 640px;
+  margin-left: auto;
+}
+
+.sd-tag {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border: 1px solid var(--line2);
+  border-radius: 99px;
+  padding: 2px 8px;
+  margin-left: 6px;
+}
+.sd-empty {
+  padding: 120px 0;
+  text-align: center;
+}
+
+.sd-main {
+  display: grid;
+  grid-template-columns: 208px 1fr;
+  gap: 26px;
+  padding: 28px 24px 22px 30px;
+  align-items: center;
+}
+.sd-seal {
+  position: relative;
+  width: 208px;
+  height: 208px;
+}
+.sd-seal .seal {
+  display: block;
+}
+.sd-ava {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgb(var(--panel-rgb) / 1);
+}
+.sd-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--line3);
+  border-style: solid;
+  border-width: 0;
+}
+.sd-corner.tl {
+  left: -10px;
+  top: -10px;
+  border-left-width: 1px;
+  border-top-width: 1px;
+}
+.sd-corner.tr {
+  right: -10px;
+  top: -10px;
+  border-right-width: 1px;
+  border-top-width: 1px;
+}
+.sd-corner.bl {
+  left: -10px;
+  bottom: -10px;
+  border-left-width: 1px;
+  border-bottom-width: 1px;
+}
+.sd-corner.br {
+  right: -10px;
+  bottom: -10px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.sd-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sd-k {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sd-name {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+.sd-sub {
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+.sd-sigs {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.sd-sig {
+  display: grid;
+  grid-template-columns: 84px 1fr 18px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgb(var(--accent-rgb) / 0.03);
+}
+.sd-sig.pq {
+  border-color: var(--line2);
+  background: rgb(var(--accent-rgb) / 0.07);
+}
+.sd-alg {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent2);
+  letter-spacing: 0.02em;
+}
+.sd-what {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.sd-what b {
+  font-weight: 500;
+}
+.sd-what .mono {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sd-ok {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ok);
+  position: relative;
+  transition: background 0.25s;
+}
+.sd-ok::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 3.5px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.sd-ok.wait {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line3);
+}
+.sd-ok.wait::after {
+  display: none;
+}
+.sd-ok.bad {
+  background: var(--down);
+}
+.sd-check {
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: var(--muted);
+  min-height: 16px;
+}
+.sd-check .hl {
+  color: var(--ok);
+}
+
+.sd-row {
+  display: flex;
+  gap: 10px;
+  padding: 14px 28px 18px;
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sd-thumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--soft);
+  cursor: pointer;
+  flex: none;
+  font: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+.sd-thumb .mono {
+  font-size: 11.5px;
+}
+.sd-thumb .seal {
+  border-radius: 4px;
+}
+.sd-thumb.on {
+  border-color: var(--line3);
+  background: rgb(var(--accent-rgb) / 0.06);
+  color: var(--text);
+}
+
+@media (max-width: 980px) {
+  .hero-r:has(.sigdesk) {
+    height: auto;
+    min-height: 0;
+  }
+  .sigdesk .pwin {
+    margin: 0 auto;
+  }
+}
+@media (max-width: 640px) {
+  .sd-main {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 22px;
+    padding: 26px 18px 18px;
+  }
+  .sd-info {
+    width: 100%;
+  }
+  .sd-row {
+    padding: 12px 18px 16px;
+  }
+}
+
+/* keep the desk inside narrow screens (the thumb row scrolls instead of widening the page) */
+.hero:has(.sigdesk) > *,
+.hero-r:has(.sigdesk),
+.sigdesk,
+.sigdesk .pwin {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (min-width: 981px) {
+  .sigdesk .pwin {
+    max-width: 640px;
+  }
+}
+
+/* the coin page panel */
+.sp {
+  display: grid;
+  gap: 4px;
+}
+.sp-seal {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  margin: 4px auto 14px;
+}
+.sp-seal .sd-ava {
+  box-shadow: 0 0 0 4px var(--panel);
+}
+.sp .sd-sigs {
+  margin-top: 0;
+}
+.sp-act {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.sp-act .btn-ghost {
+  flex: 1;
+  justify-content: center;
+}
+.btn-ghost.wide {
+  width: 100%;
+  justify-content: center;
+}
+.ccard-seal {
+  margin-left: auto;
+  flex: none;
+}
+.ccard-h:has(.ccard-seal) .pill {
+  margin-left: 6px;
+}
