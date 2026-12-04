@@ -30,15 +30,20 @@
 
 .sd-main {
   display: grid;
-  grid-template-columns: 208px 1fr;
+  grid-template-columns: minmax(150px, 208px) minmax(0, 1fr);
   gap: 26px;
   padding: 28px 24px 22px 30px;
   align-items: center;
 }
 .sd-seal {
   position: relative;
-  width: 208px;
-  height: 208px;
+  width: 100%;
+  max-width: 208px;
+  aspect-ratio: 1;
+}
+.sd-seal .seal {
+  width: 100% !important;
+  height: 100% !important;
 }
 .sd-seal .seal {
   display: block;
@@ -87,6 +92,7 @@
 }
 
 .sd-info {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -296,4 +302,23 @@
 }
 .ccard-h:has(.ccard-seal) .pill {
   margin-left: 6px;
+}
+
+/* a narrow info column: algorithm above its details, the check on the right */
+@container (max-width: 290px) {
+  .sd-sig {
+    grid-template-columns: minmax(0, 1fr) 18px;
+    row-gap: 2px;
+  }
+  .sd-alg,
+  .sd-what {
+    grid-column: 1;
+  }
+  .sd-ok {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .sd-name {
+    font-size: 26px;
+  }
 }
