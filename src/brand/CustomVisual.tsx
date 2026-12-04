@@ -33,6 +33,28 @@ const ago = (t: number | null) => {
   return m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`;
 };
 
+// Shown before the first launch: an example seal, labeled as one, in the spot the first signed launch takes.
+const FIRST: Coin = {
+  mint: "S1gnedTw1ceExamp1eSea1111111111111111111111",
+  poolId: "",
+  name: "The first seal is yours",
+  symbol: "FIRST",
+  image: null,
+  creator: "",
+  createdAt: null,
+  platformId: "",
+  status: "curve",
+  mcSol: null,
+  mcUsd: null,
+  fill: 0,
+  raiseSol: 0,
+  raisedSol: 0,
+  startMcSol: 0,
+  gradMcSol: 0,
+  isOurs: true,
+  scan: null,
+};
+
 export default function CustomVisual({ className = "" }: { className?: string }) {
   const { data } = useShared<Board>("/api/coins", 15_000);
   const reduce = useReducedMotion();
@@ -43,7 +65,7 @@ export default function CustomVisual({ className = "" }: { className?: string })
   const list: Signed[] = useMemo(() => {
     const coins = (data?.coins ?? []).filter((c) => c.symbol && c.isOurs);
     const real = coins.filter((c) => c.pq?.proof);
-    const use = real.length ? real : coins;
+    const use = real.length ? real : coins.length ? coins : data ? [FIRST] : [];
     return [...use]
       .sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0))
       .slice(0, 5)
@@ -97,8 +119,8 @@ export default function CustomVisual({ className = "" }: { className?: string })
               </div>
 
               <div className="sd-info">
-                <span className="sd-k mono dim">Launch · {ago(cur.coin.createdAt)} ago</span>
-                <Link to={`/c/${cur.coin.mint}`} className="sd-name">
+                <span className="sd-k mono dim">{cur.coin === FIRST ? "Example launch" : `Launch · ${ago(cur.coin.createdAt)} ago`}</span>
+                <Link to={cur.coin === FIRST ? "/launch" : `/c/${cur.coin.mint}`} className="sd-name">
                   ${cur.coin.symbol}
                 </Link>
                 <span className="sd-sub muted">{cur.coin.name}</span>
