@@ -1,4 +1,5 @@
-import subprocess, os
+import subprocess, os, sys
+ONLY=[int(x) for x in sys.argv[1:]]
 from playwright.sync_api import sync_playwright
 FPS=30
 SCENES=[(0,3.6),(3.6,7.6),(7.6,11.6),(11.6,15.0)]
@@ -7,6 +8,7 @@ with sync_playwright() as pw:
     br=pw.chromium.launch(); pg=br.new_page(viewport={"width":1920,"height":1080})
     pg.goto("http://localhost:8765/video.html", wait_until="networkidle"); pg.wait_for_function("window.__done===true", timeout=30000)
     for i,(a,b) in enumerate(SCENES):
+        if ONLY and i not in ONLY: continue
         out=f"vid/s{i}.mp4"; tmp=f"vid/s{i}.tmp.mp4"
         n=round((b-a)*FPS)
         p=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","image2pipe","-framerate",str(FPS),"-c:v","mjpeg","-i","-",

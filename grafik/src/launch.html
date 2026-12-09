@@ -30,7 +30,7 @@ html,body{width:1600px;overflow:hidden}
 .foot{border-top:1px solid var(--line);padding:16px 32px;display:flex;justify-content:space-between;font-family:"Plex";font-size:13px;color:var(--dim)}
 </style></head><body><div id="b"><div class="dots"></div>
 <div class="l" style="position:relative">
-  <span class="chip status"><i class="live"></i>Live on Raydium LaunchLab</span>
+  <span class="chip status"><i class="live"></i>Live on Solana</span>
   <h1>Every launch,<br>signed <em>twice</em>.</h1>
   <p class="lead">A Solana launchpad where every coin carries two signatures: Ed25519 from the creator's wallet and <b>ML-DSA-65</b>, the NIST post-quantum signature. Checked in your browser.</p>
   <div class="facts"><span class="chip"><i>FIPS 204</i> every launch</span><span class="chip"><i>2.1×</i> bundle cost</span><span class="chip"><i>LP</i> burned</span></div>
@@ -40,11 +40,11 @@ html,body{width:1600px;overflow:hidden}
   <div class="card">
     <div class="bar"><b><i class="dot"></i>Signed twice</b><span>SIGNED · Raydium LaunchLab</span></div>
     <div class="main">
-      <div class="sealwrap"><canvas id="s"></canvas><span class="ava" style="width:72px;height:72px"><img id="ava" src="ava-a.png"></span><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+      <div class="sealwrap"><canvas id="s"></canvas><span class="ava plus" style="width:72px;height:72px"></span><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
       <div>
-        <div class="k">Launch</div>
-        <div class="nm">$SIGNED</div>
-        <div class="sb">Signed</div>
+        <div class="k">Example launch</div>
+        <div class="nm">$YOURS</div>
+        <div class="sb">Your coin</div>
         <div class="sigs">
           <div class="sig"><span class="alg">Ed25519</span><span class="what"><b>Solana</b><span>launch tx</span></span><i class="ok"></i></div>
           <div class="sig pq"><span class="alg">ML-DSA-65</span><span class="what"><b>FIPS 204</b><span id="key">key</span></span><i class="ok"></i></div>
@@ -61,7 +61,6 @@ import { drawSeal } from "./seal.js";
 const q = new URLSearchParams(location.search);
 document.documentElement.style.setProperty("--h", (q.get("h") || 900) + "px");
 if (q.get("z")) document.documentElement.style.zoom = q.get("z");
-if (q.get("ava")) document.getElementById("ava").src = "ava-" + q.get("ava") + ".png";
 const sigs = await (await fetch("sig.json")).json();
 drawSeal(document.getElementById("s"), sigs.SIGNED, 250, { grid: 32, hole: 0.34, ring: true });
 const h = sigs.SIGNED; document.getElementById("key").textContent = "key " + h.slice(40, 46) + "…" + h.slice(120, 126);

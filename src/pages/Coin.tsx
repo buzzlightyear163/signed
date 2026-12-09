@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { isPumpMint, tokenUrl } from "../lib/token";
 import { Link, useParams } from "react-router-dom";
 import { Avatar, Mc, Panel, Pill, Progress } from "../components/Bits";
 import { ScanPill } from "./Explore";
@@ -130,7 +131,13 @@ export default function CoinPage() {
             {config?.ca && (
               <>
                 {" "}
-                <Link to={`/c/${config.ca}`}>${BRAND.ticker} is here →</Link>
+                {isPumpMint(config.ca) ? (
+                  <a href={tokenUrl(config.ca)} target="_blank" rel="noreferrer">
+                    ${BRAND.ticker} is here →
+                  </a>
+                ) : (
+                  <Link to={`/c/${config.ca}`}>${BRAND.ticker} is here →</Link>
+                )}
               </>
             )}
           </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { isExternal, tokenUrl } from "../lib/token";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { Wordmark } from "./Bits";
@@ -45,12 +46,18 @@ export function Header() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const tokenHref = config?.ca ? `/c/${config.ca}` : "/#token";
+  const tokenHref = config?.ca ? tokenUrl(config.ca) : "/#token";
   const links = (
     <>
-      <NavLink to={tokenHref} className={() => "nav-a"}>
-        ${BRAND.ticker}
-      </NavLink>
+      {isExternal(tokenHref) ? (
+        <a href={tokenHref} className="nav-a" target="_blank" rel="noreferrer">
+          ${BRAND.ticker}
+        </a>
+      ) : (
+        <NavLink to={tokenHref} className={() => "nav-a"}>
+          ${BRAND.ticker}
+        </NavLink>
+      )}
       <NavLink to="/launch" className={({ isActive }) => `nav-a${isActive ? " on" : ""}`}>
         Launch
       </NavLink>

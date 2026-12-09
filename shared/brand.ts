@@ -10,7 +10,7 @@ export const BRAND = {
     "A launchpad on Raydium LaunchLab where every launch is signed twice: Ed25519 on Solana and ML-DSA-65, the NIST lattice signature built for the day a quantum computer breaks elliptic curves. Bundle-proof curve, checkable by anyone.",
   domain: "signedtwice.fun", // without https://. SITE_URL in Vercel overrides it
   x: "SignedTwice", // X handle without @. X_URL in Vercel overrides the link
-  ca: "", // the project's own coin. TOKEN_CA in Vercel overrides it. Shown only once it exists on chain
+  ca: "2okQWG9xneA64kFDjnncRetSkNvUNhUFu5NLVxKupump", // the project's own coin (pump.fun). TOKEN_CA in Vercel overrides it. Shown only once it exists on chain
 };
 
 // The first coin launched through this platform, kept on the site as proof the launch flow works.

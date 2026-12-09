@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { isPumpMint, tokenUrl } from "../lib/token";
 import { Link } from "react-router-dom";
 import { Mark } from "../brand/Mark";
 import { BRAND } from "../../shared/brand";
@@ -84,7 +85,15 @@ export function TokenPill() {
           </a>
         )}
       </div>
-      {ca && (
+      {ca && isPumpMint(ca) && (
+        <a className="btn-mini chart" href={tokenUrl(ca)} target="_blank" rel="noreferrer">
+          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          </svg>
+          Chart
+        </a>
+      )}
+      {ca && !isPumpMint(ca) && (
         <Link className="btn-mini chart" to={`/c/${ca}`}>
           <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" fill="none" />

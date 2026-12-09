@@ -141,7 +141,7 @@ export const COPY: Copy = {
     ours: "Signed twice",
     tokenNote: (
       <>
-        <b>SIGNED's own token.</b> It trades on Raydium LaunchLab, and the platform's fees buy it back.
+        <b>SIGNED's own token.</b> The platform's fees buy it back.
       </>
     ),
     proofNote: (
