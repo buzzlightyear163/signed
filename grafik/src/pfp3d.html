@@ -1,0 +1,132 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="common.css" />
+<style>
+  html, body { width: 1000px; height: 1000px; overflow: hidden; }
+  #wrap { position: relative; width: 1000px; height: 1000px; }
+  canvas { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="wrap"></div>
+<script type="module">
+import * as THREE from "./lib/three.module.js";
+import { RoomEnvironment } from "./lib/RoomEnvironment.js";
+
+const q = new URLSearchParams(location.search);
+const variant = q.get("v") || "a"; // a: blue ceramic on paper · c: white ceramic on blue
+const S = 1000;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
+renderer.setPixelRatio(2);
+renderer.setSize(S, S);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = variant === "c" ? 1.05 : 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById("wrap").appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// Background: a soft radial gradient drawn on a canvas texture
+const bgc = document.createElement("canvas");
+bgc.width = bgc.height = 1024;
+const g = bgc.getContext("2d");
+const grad = g.createRadialGradient(512, 430, 40, 512, 512, 760);
+if (variant === "c") {
+  grad.addColorStop(0, "#3a6bff");
+  grad.addColorStop(0.55, "#2457f5");
+  grad.addColorStop(1, "#1638b0");
+} else {
+  grad.addColorStop(0, "#ffffff");
+  grad.addColorStop(0.6, "#f4f3ee");
+  grad.addColorStop(1, "#e6e4dd");
+}
+g.fillStyle = grad;
+g.fillRect(0, 0, 1024, 1024);
+const bgTex = new THREE.CanvasTexture(bgc);
+bgTex.colorSpace = THREE.SRGBColorSpace;
+scene.background = bgTex;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+camera.position.set(0.6, -1.4, 14.0);
+camera.lookAt(0, -0.05, 0);
+
+// The mark from src/brand/Mark.tsx, 64-unit box mapped to world units
+const k = 0.105;
+const P = (x, y, z = 0) => new THREE.Vector3((x - 32) * k, -(y - 32) * k, z);
+
+const dotColor = variant === "c" ? "#f4f6ff" : "#2457f5";
+const strokeColor = variant === "c" ? "#ffffff" : "#0f2770";
+const ceramic = (color, rough = 0.18) =>
+  new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, sheen: 0.2 });
+
+const group = new THREE.Group();
+scene.add(group);
+
+const pts = [17, 32, 47];
+const sphere = new THREE.SphereGeometry(4.3 * k, 64, 48);
+for (const y of pts)
+  for (const x of pts) {
+    const diag = x + y === 64;
+    const m = ceramic(diag ? (variant === "c" ? "#ffffff" : "#1a3fb8") : dotColor, diag ? 0.12 : 0.2);
+    if (!diag && variant !== "c") m.color = new THREE.Color("#5f86ff");
+    if (!diag && variant === "c") m.color = new THREE.Color("#c9d6ff");
+    const s = new THREE.Mesh(sphere, m);
+    s.position.copy(P(x, y, 0));
+    s.castShadow = true;
+    group.add(s);
+  }
+
+// Signature stroke: M10 49 c9 0 13-6 17-14 s9-14 15-12 c5 2 1 10-5 11
+const zf = 0.62;
+const path = new THREE.CurvePath();
+path.add(new THREE.CubicBezierCurve3(P(10, 49, zf), P(19, 49, zf), P(23, 43, zf), P(27, 35, zf)));
+path.add(new THREE.CubicBezierCurve3(P(27, 35, zf), P(31, 27, zf), P(36, 21, zf), P(42, 23, zf)));
+path.add(new THREE.CubicBezierCurve3(P(42, 23, zf), P(47, 25, zf), P(43, 33, zf), P(37, 34, zf)));
+const tubeR = 2.55 * k;
+const tube = new THREE.Mesh(new THREE.TubeGeometry(path, 400, tubeR, 48, false), ceramic(strokeColor, 0.14));
+tube.castShadow = true;
+group.add(tube);
+// rounded caps
+for (const t of [0, 1]) {
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(tubeR, 48, 32), ceramic(strokeColor, 0.14));
+  cap.position.copy(path.getPointAt(t));
+  cap.castShadow = true;
+  group.add(cap);
+}
+group.rotation.set(-0.08, 0.16, 0);
+group.position.set(0.28, 0.12, 0);
+
+// Shadow catcher
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: variant === "c" ? 0.2 : 0.1 }));
+ground.position.z = -0.9;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(-2.5, 4.5, 10);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.radius = 12;
+key.shadow.blurSamples = 25;
+key.shadow.camera.left = -6;
+key.shadow.camera.right = 6;
+key.shadow.camera.top = 6;
+key.shadow.camera.bottom = -6;
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0xffffff, variant === "c" ? 0x1638b0 : 0xd8d5cc, 0.6));
+const rim = new THREE.DirectionalLight(0xffffff, 0.9);
+rim.position.set(6, -3, 4);
+scene.add(rim);
+
+renderer.render(scene, camera);
+window.__done = true;
+</script>
+</body>
+</html>

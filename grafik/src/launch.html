@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="parts.css">
+<style>
+html,body{width:1600px;overflow:hidden}
+#b{position:relative;width:1600px;height:var(--h);background:linear-gradient(180deg,#fbfaf7,#f1efe9);display:flex;align-items:center;padding:0 96px;gap:70px}
+.l{flex:1;min-width:0}
+.chip.status{font-size:17px;padding:11px 20px 11px 16px}
+.l h1{font-size:112px;margin-top:34px}
+.lead{margin-top:30px;font-size:27px;line-height:1.45;color:var(--soft);max-width:640px}
+.lead b{font-weight:500;color:var(--accent)}
+.facts{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
+.facts .chip{font-size:16px;padding:10px 18px}
+.facts .chip i{font-style:normal;color:var(--accent);font-weight:600}
+.dom{margin-top:44px;font-family:"Plex";font-size:20px;color:var(--muted);letter-spacing:.02em}
+.dom b{color:var(--text);font-weight:600}
+.r{width:690px;flex:none}
+.card .bar{padding:18px 24px;font-size:14px}
+.card .bar b{font-size:17px}
+.main{display:grid;grid-template-columns:250px 1fr;gap:34px;padding:38px 32px 30px 40px;align-items:center}
+.sealwrap{width:250px;height:250px}
+.k{font-family:"Plex";font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.nm{font-size:42px;font-weight:500;letter-spacing:-.02em;margin-top:6px}
+.sb{font-size:17px;color:var(--muted)}
+.sigs{display:grid;gap:10px;margin-top:22px}
+.sig{grid-template-columns:104px 1fr 22px;gap:12px;padding:12px 14px}
+.alg{font-size:13.5px}.what{font-size:15.5px}.what span{font-size:12px;white-space:nowrap}
+.ok{width:22px;height:22px}
+.ok::after{border-width:0 2.5px 2.5px 0}
+.chk{margin-top:16px;font-family:"Plex";font-size:13.5px;color:var(--muted);white-space:nowrap}
+.chk i{font-style:normal;color:var(--ok)}
+.foot{border-top:1px solid var(--line);padding:16px 32px;display:flex;justify-content:space-between;font-family:"Plex";font-size:13px;color:var(--dim)}
+</style></head><body><div id="b"><div class="dots"></div>
+<div class="l" style="position:relative">
+  <span class="chip status"><i class="live"></i>Live on Raydium LaunchLab</span>
+  <h1>Every launch,<br>signed <em>twice</em>.</h1>
+  <p class="lead">A Solana launchpad where every coin carries two signatures: Ed25519 from the creator's wallet and <b>ML-DSA-65</b>, the NIST post-quantum signature. Checked in your browser.</p>
+  <div class="facts"><span class="chip"><i>FIPS 204</i> every launch</span><span class="chip"><i>2.1×</i> bundle cost</span><span class="chip"><i>LP</i> burned</span></div>
+  <div class="dom"><b>signedtwice.fun</b></div>
+</div>
+<div class="r" style="position:relative">
+  <div class="card">
+    <div class="bar"><b><i class="dot"></i>Signed twice</b><span>SIGNED · Raydium LaunchLab</span></div>
+    <div class="main">
+      <div class="sealwrap"><canvas id="s"></canvas><span class="ava" style="width:72px;height:72px"><img id="ava" src="ava-a.png"></span><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+      <div>
+        <div class="k">Launch</div>
+        <div class="nm">$SIGNED</div>
+        <div class="sb">Signed</div>
+        <div class="sigs">
+          <div class="sig"><span class="alg">Ed25519</span><span class="what"><b>Solana</b><span>launch tx</span></span><i class="ok"></i></div>
+          <div class="sig pq"><span class="alg">ML-DSA-65</span><span class="what"><b>FIPS 204</b><span id="key">key</span></span><i class="ok"></i></div>
+        </div>
+        <div class="chk"><i>Both valid.</i> Checked in your browser.</div>
+      </div>
+    </div>
+    <div class="foot"><span>3,309-byte signature</span><span>1,952-byte key</span><span>sha256 in metadata</span></div>
+  </div>
+</div>
+</div>
+<script type="module">
+import { drawSeal } from "./seal.js";
+const q = new URLSearchParams(location.search);
+document.documentElement.style.setProperty("--h", (q.get("h") || 900) + "px");
+if (q.get("z")) document.documentElement.style.zoom = q.get("z");
+if (q.get("ava")) document.getElementById("ava").src = "ava-" + q.get("ava") + ".png";
+const sigs = await (await fetch("sig.json")).json();
+drawSeal(document.getElementById("s"), sigs.SIGNED, 250, { grid: 32, hole: 0.34, ring: true });
+const h = sigs.SIGNED; document.getElementById("key").textContent = "key " + h.slice(40, 46) + "…" + h.slice(120, 126);
+await document.fonts.ready; window.__done = true;
+</script></body></html>

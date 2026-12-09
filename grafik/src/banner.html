@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="parts.css">
+<style>
+html,body{width:1500px;height:500px;overflow:hidden}
+#b{position:relative;width:1500px;height:500px;background:linear-gradient(180deg,#fbfaf7,#f2f0ea)}
+.txt{position:absolute;left:96px;top:52px}
+.txt .eyebrow{font-size:17px}
+.txt h1{font-size:88px;margin-top:20px}
+.txt .sub{margin-top:24px;font-family:"Plex";font-size:18px;color:var(--muted);letter-spacing:.02em}
+.vis{position:absolute;right:120px;top:50%;transform:translateY(-50%);width:600px;height:400px}
+.vis canvas{position:absolute;right:0;top:20px}
+.chips{position:absolute;left:-20px;top:104px;display:grid;gap:14px;width:372px}
+.chips .sig{background:#fff}.chips .sig.pq{background:#f2f5ff}
+.sig{grid-template-columns:118px 1fr 26px;gap:14px;padding:14px 18px}
+.alg{font-size:15px}.what{font-size:17px}.what span{font-size:13px}
+.ok{width:26px;height:26px}
+.verdict{position:absolute;left:-20px;top:292px;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-family:"Plex";font-size:15px;color:var(--muted)}
+.verdict i{font-style:normal;color:var(--ok)}
+</style></head><body><div id="b"><div class="dots"></div>
+<div class="txt"><div class="eyebrow">Post-quantum launchpad · Solana</div><h1>Every launch,<br>signed <em>twice</em>.</h1><div class="sub">Ed25519 + ML-DSA-65 · FIPS 204 · Raydium LaunchLab</div></div>
+<div class="vis"><canvas id="s"></canvas>
+<div class="chips">
+<div class="sig card"><span class="alg">Ed25519</span><span class="what"><b>Solana</b><span>launch tx</span></span><i class="ok"></i></div>
+<div class="sig pq card"><span class="alg">ML-DSA-65</span><span class="what"><b>FIPS 204</b><span>3,309-byte signature</span></span><i class="ok"></i></div>
+</div>
+<div class="verdict"><i>Both valid.</i> Checked in your browser.</div>
+</div></div>
+<script type="module">
+import { drawSeal } from "./seal.js";
+const sigs = await (await fetch("sig.json")).json();
+drawSeal(document.getElementById("s"), sigs.BANNER1, 360, { grid: 34, hole: 0, ring: true });
+await document.fonts.ready; window.__done = true;
+</script></body></html>

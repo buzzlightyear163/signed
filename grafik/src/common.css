@@ -1,0 +1,8 @@
+@font-face { font-family: "Hanken"; src: url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Plex"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Plex"; src: url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+:root { --bg:#f7f6f2; --bg2:#efede7; --panel:#ffffff; --text:#121214; --soft:#3a3a40; --muted:#6b6b72; --dim:#9a9aa1; --accent:#2152e6; --accent2:#1a42bd; --accent3:#0f2770; --brand:#2457f5; --brand2:#1a3fb8; --ok:#0f8f5f; --line:rgba(18,18,20,.08); --line2:rgba(18,18,20,.13); --line3:rgba(18,18,20,.22); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); font-family: "Hanken", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.mono { font-family: "Plex", ui-monospace, monospace; }
