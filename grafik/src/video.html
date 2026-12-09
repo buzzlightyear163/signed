@@ -1,0 +1,221 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="parts.css">
+<style>
+html,body{width:1920px;height:1080px;overflow:hidden}
+#v{position:relative;width:1920px;height:1080px;background:linear-gradient(180deg,#fbfaf7,#f1efe9);overflow:hidden}
+.dots{-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 0%,rgba(0,0,0,.6) 60%,rgba(0,0,0,.2) 100%)}
+.s{position:absolute;inset:0;opacity:0}
+.up{will-change:transform,opacity}
+/* scene 1 */
+#s1 .txt{position:absolute;left:180px;top:330px}
+#s1 .eyebrow{font-size:22px}
+#s1 .l{font-size:84px;font-weight:450;letter-spacing:-.03em;line-height:1.08}
+#s1 .l1{margin-top:28px}
+#s1 .bad{color:#d92d4a}
+#s1 svg{position:absolute;right:110px;top:190px}
+/* scene 2 */
+#s2 h1{position:absolute;left:180px;top:330px;font-size:150px}
+#s2 .cards{position:absolute;left:1120px;top:360px;width:620px;display:grid;gap:22px}
+#s2 .sig{grid-template-columns:170px 1fr 40px;gap:20px;padding:26px 30px;background:#fff}
+#s2 .sig.pq{background:#f2f5ff}
+#s2 .alg{font-size:22px}#s2 .what{font-size:27px}#s2 .what span{font-size:17px}
+#s2 .ok{width:40px;height:40px}
+#s2 .ok::after{border-width:0 4px 4px 0}
+#s2 .wait{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--line3);position:absolute;right:30px;top:50%;margin-top:-20px}
+#s2 .sigwrap{position:relative}
+/* scene 3 */
+#s3 .left{position:absolute;left:180px;top:360px}
+#s3 .left .l{font-size:76px;font-weight:450;letter-spacing:-.03em;line-height:1.08}
+#s3 .left .l em{font-style:normal;color:var(--accent)}
+#s3 .left .note{margin-top:34px;font-family:"Plex";font-size:22px;color:var(--muted)}
+#s3 .card{position:absolute;left:1010px;top:250px;width:790px}
+#s3 .bar{padding:22px 30px;font-size:17px}#s3 .bar b{font-size:21px}
+#s3 .main{display:grid;grid-template-columns:290px 1fr;gap:40px;padding:44px 38px 38px 48px;align-items:center}
+#s3 .sealwrap{width:290px;height:290px}
+#s3 .k{font-family:"Plex";font-size:15px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+#s3 .nm{font-size:50px;font-weight:500;letter-spacing:-.02em;margin-top:6px}
+#s3 .sigs{display:grid;gap:12px;margin-top:22px}
+#s3 .sig{grid-template-columns:120px 1fr 26px;gap:14px;padding:14px 16px}
+#s3 .alg{font-size:15px}#s3 .what{font-size:18px}#s3 .what span{font-size:13.5px;white-space:nowrap}
+#s3 .ok{width:26px;height:26px}
+#s3 .chk{margin-top:18px;font-family:"Plex";font-size:16px;color:var(--muted);white-space:nowrap}
+#s3 .chk i{font-style:normal;color:var(--ok)}
+/* scene 4 */
+#s4 .c{position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#s4 .pfp{width:220px;height:220px;border-radius:50%;overflow:hidden;box-shadow:0 30px 70px -25px rgba(26,63,184,.55)}
+#s4 .pfp img{width:100%;height:100%;display:block}
+#s4 .wm{margin-top:44px;font-size:64px;font-weight:500;letter-spacing:.2em;padding-left:.2em}
+#s4 .tg{margin-top:14px;font-size:44px;font-weight:450;letter-spacing:-.02em;color:var(--soft)}
+#s4 .tg em{font-style:normal;color:var(--accent)}
+#s4 .row{margin-top:46px;display:flex;gap:18px;align-items:center}
+#s4 .chip{font-size:21px;padding:14px 26px 14px 20px}
+#s4 .dom{font-family:"Plex";font-weight:600;font-size:26px;color:var(--text)}
+</style></head><body>
+<div id="v"><div class="dots"></div>
+
+<div class="s" id="s1">
+  <div class="txt">
+    <div class="eyebrow up" id="s1e">Ed25519 · elliptic curve</div>
+    <div class="l l1 up" id="s1a">Every Solana wallet signs with</div>
+    <div class="l up" id="s1b">a key Shor's algorithm <span class="bad">can break.</span></div>
+  </div>
+  <svg width="440" height="700" viewBox="-1.6 -3.4 4.4 6.8"><path id="curve" fill="none" stroke="#9a9aa1" stroke-width="0.022" stroke-linecap="round"/><path id="curve2" fill="none" stroke="#9a9aa1" stroke-width="0.022" stroke-linecap="round"/></svg>
+</div>
+
+<div class="s" id="s2">
+  <h1 class="up" id="s2h">Every launch,<br>signed <em>twice</em>.</h1>
+  <div class="cards">
+    <div class="sigwrap up" id="c1"><div class="sig card"><span class="alg">Ed25519</span><span class="what"><b>Solana</b><span>your wallet</span></span><i class="ok up" id="k1"></i></div></div>
+    <div class="sigwrap up" id="c2"><div class="sig pq card"><span class="alg">ML-DSA-65</span><span class="what"><b>FIPS 204</b><span id="c2s">your browser</span></span><i class="ok up" id="k2"></i></div></div>
+  </div>
+</div>
+
+<div class="s" id="s3">
+  <div class="left">
+    <div class="l up" id="s3a">Every coin gets a seal.</div>
+    <div class="l up" id="s3b"><em>Anyone</em> can verify it.</div>
+    <div class="note up" id="s3n">3,309-byte ML-DSA-65 signature · checked in your browser</div>
+  </div>
+  <div class="card up" id="s3c">
+    <div class="bar"><b><i class="dot"></i>Signed twice</b><span>SIGNED · Raydium LaunchLab</span></div>
+    <div class="main">
+      <div class="sealwrap"><canvas id="seal"></canvas><span class="ava up" id="ava" style="width:84px;height:84px"><img src="ava-c.png"></span><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+      <div>
+        <div class="k">Launch</div>
+        <div class="nm">$SIGNED</div>
+        <div class="sigs">
+          <div class="sig"><span class="alg">Ed25519</span><span class="what"><b>Solana</b><span>launch tx</span></span><i class="ok up" id="k3"></i></div>
+          <div class="sig pq"><span class="alg">ML-DSA-65</span><span class="what"><b>FIPS 204</b><span id="key">key</span></span><i class="ok up" id="k4"></i></div>
+        </div>
+        <div class="chk up" id="chk"><i>Both valid.</i> 4.2 ms, in your browser.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="s" id="s4">
+  <div class="c">
+    <div class="pfp up" id="p"><img src="out/pfp-c.png"></div>
+    <div class="wm up" id="wm">SIGNED</div>
+    <div class="tg up" id="tg">Every launch, signed <em>twice</em>.</div>
+    <div class="row up" id="row"><span class="chip"><i class="live"></i>Live on Raydium LaunchLab</span><span class="dom">signedtwice.fun</span></div>
+  </div>
+</div>
+</div>
+
+<script type="module">
+import { hexToBytes } from "./seal.js";
+const sigs = await (await fetch("sig.json")).json();
+const SIG = sigs.SIGNED;
+document.getElementById("key").textContent = "key " + SIG.slice(40, 46) + "…" + SIG.slice(120, 126);
+
+// Elliptic curve y^2 = x^3 - 2x + 2 (one branch), drawn as a path
+{
+  const pts = [];
+  // y^2 = x^3 + x + 1: one smooth branch, the textbook picture of an elliptic curve
+  for (let y = -3.3; y <= 3.3001; y += 0.02) {
+    let lo = -3, hi = 3;
+    for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (m * m * m + m + 1 - y * y > 0) hi = m; else lo = m; }
+    pts.push([(lo + hi) / 2, -y]);
+  }
+  document.getElementById("curve").setAttribute("d", "M" + pts.map((p) => p.map((n) => n.toFixed(3)).join(" ")).join(" L"));
+}
+const curve = document.getElementById("curve");
+const CL = curve.getTotalLength();
+curve.style.strokeDasharray = CL;
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (t) => 1 - Math.pow(1 - clamp(t), 3);
+const easeIO = (t) => { t = clamp(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const back = (t) => { t = clamp(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+function rise(el, t, a, d = 0.6, dy = 34) {
+  const p = ease(prog(t, a, a + d));
+  el.style.opacity = p;
+  el.style.transform = `translateY(${(1 - p) * dy}px)`;
+}
+function pop(el, t, a, d = 0.35) {
+  const p = prog(t, a, a + d);
+  el.style.opacity = clamp(p * 3);
+  el.style.transform = `scale(${0.4 + 0.6 * back(p)})`;
+}
+function scene(el, t, a, b, fi = 0.25, fo = 0.35) {
+  const o = Math.min(prog(t, a, a + fi), 1 - prog(t, b - fo, b));
+  el.style.opacity = t < a || t > b ? 0 : o;
+}
+
+// Seal printing
+const cv = $("seal");
+const SZ = 290, dpr = 1;
+cv.width = SZ * dpr; cv.height = SZ * dpr; cv.style.width = SZ + "px"; cv.style.height = SZ + "px";
+const ctx = cv.getContext("2d");
+const bytes = hexToBytes(SIG);
+const grid = 34, cell = SZ / grid, c0 = (grid - 1) / 2, r0 = 0.34 * grid / 2;
+const cells = []; let kk = 0;
+for (let y = 0; y < grid; y++) for (let x = 0; x < grid; x++) {
+  const d = Math.hypot(x - c0, y - c0); if (d < r0 || d > c0 + 0.35) continue;
+  cells.push({ x, y, v: bytes[kk++ % bytes.length], d: x + y });
+}
+function drawSeal(p) {
+  ctx.clearRect(0, 0, SZ, SZ);
+  const upTo = p * grid * 2;
+  for (const q of cells) {
+    if (q.d > upTo || q.v < 72) continue;
+    const tt = (q.v - 72) / 183; const r = cell * (0.16 + 0.24 * tt);
+    const fresh = clamp((upTo - q.d) / 6);
+    ctx.globalAlpha = (0.22 + 0.78 * tt * tt) * fresh;
+    ctx.fillStyle = q.v > 238 ? "#0f2770" : q.v > 160 ? "#2152e6" : "#2457f5";
+    ctx.beginPath(); ctx.arc(q.x * cell + cell / 2, q.y * cell + cell / 2, r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 0.35 * p; ctx.strokeStyle = "#2152e6"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(SZ / 2, SZ / 2, SZ / 2 - 0.75, 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 0.5 * p; ctx.beginPath(); ctx.arc(SZ / 2, SZ / 2, r0 * cell - cell * 0.6, 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+window.at = (t) => {
+  // scene 1: the problem
+  scene($("s1"), t, 0, 3.6, 0.01);
+  rise($("s1e"), t, 0.15);
+  rise($("s1a"), t, 0.35, 0.7);
+  rise($("s1b"), t, 0.85, 0.7);
+  curve.style.strokeDashoffset = CL * (1 - easeIO(prog(t, 0.2, 2.2)));
+  curve.style.stroke = t > 2.3 ? "#d92d4a" : "#9a9aa1";
+  curve.style.opacity = 1 - 0.6 * prog(t, 2.3, 2.6) * (Math.sin((t - 2.3) * 40) * 0.5 + 0.5) * (t < 2.8 ? 1 : 0);
+
+  // scene 2: signed twice
+  scene($("s2"), t, 3.6, 7.6);
+  rise($("s2h"), t, 3.7, 0.8, 44);
+  rise($("c1"), t, 4.5, 0.6, 40);
+  pop($("k1"), t, 5.1);
+  rise($("c2"), t, 5.4, 0.6, 40);
+  $("c2s").textContent = t < 6.2 ? "your browser · signing…" : "your browser";
+  pop($("k2"), t, 6.25);
+
+  // scene 3: the seal
+  scene($("s3"), t, 7.6, 11.6);
+  rise($("s3a"), t, 7.75, 0.7);
+  rise($("s3b"), t, 8.15, 0.7);
+  rise($("s3n"), t, 8.6, 0.7, 20);
+  rise($("s3c"), t, 7.7, 0.8, 50);
+  drawSeal(easeIO(prog(t, 8.0, 9.3)));
+  { const p = prog(t, 9.2, 9.6); const a = $("ava"); a.style.opacity = clamp(p * 3); a.style.transform = `translate(-50%,-50%) scale(${0.4 + 0.6 * back(p)})`; }
+  pop($("k3"), t, 9.5);
+  pop($("k4"), t, 9.85);
+  rise($("chk"), t, 10.1, 0.5, 12);
+
+  // scene 4: end card
+  scene($("s4"), t, 11.6, 99, 0.3, 0.01);
+  pop($("p"), t, 11.75, 0.55);
+  rise($("wm"), t, 12.15, 0.6);
+  rise($("tg"), t, 12.4, 0.6);
+  rise($("row"), t, 12.7, 0.6, 20);
+};
+await document.fonts.ready;
+await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+window.at(0);
+window.__done = true;
+</script>
+</body></html>
