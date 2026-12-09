@@ -1,7 +1,7 @@
 Kategori: Launchpad
 Tagline: Every launch, signed twice.
 Plattform: Raydium LaunchLab (egen platform config)
-CA: 2okQWG9xneA64kFDjnncRetSkNvUNhUFu5NLVxKupump ($SIGNED på pump.fun)   Domän: signedtwice.fun   X: @SignedTwice
+CA: 7ALQPe9yHndwPUBS8tgJvj1KeZxKKCWsVp4HLkmfSYYJ ($SIGNED på Raydium LaunchLab)   Domän: signedtwice.fun   X: @SignedTwice
 
 # SIGNED
 
@@ -38,7 +38,7 @@ Riktigt:
 2. Open `/api/selftest`: `results[].err` null, `curveProblems` empty.
 3. New Phantom wallet as treasury with ~0.05 SOL → `/setup` → approve once → set `PLATFORM_ADMIN` in Vercel → redeploy.
 4. Launch the first coin from `/launch` (proof launch) and put its mint in `PROOF_LAUNCH` in `shared/brand.ts`.
-5. $SIGNED (pump.fun) is set in `BRAND.ca`. The site shows the CA once the mint exists on chain; the $SIGNED links open pump.fun.
+5. $SIGNED (Raydium LaunchLab) is set in `BRAND.ca`. The site shows the CA once the mint exists on chain; the $SIGNED links open its coin page here.
 
 ## Kolla efter deploy
 

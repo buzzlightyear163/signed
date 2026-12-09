@@ -4,7 +4,7 @@
 - Namn: SIGNED ($SIGNED) – Every launch, signed twice.
 - Handle: @SignedTwice (x.com/SignedTwice)
 - Domän: signedtwice.fun
-- CA: 2okQWG9xneA64kFDjnncRetSkNvUNhUFu5NLVxKupump ($SIGNED på pump.fun)
+- CA: 7ALQPe9yHndwPUBS8tgJvj1KeZxKKCWsVp4HLkmfSYYJ ($SIGNED på Raydium LaunchLab)
 - Bifoga launch-video.mp4 (eller launch.png) till launch-inlägget
 - Visningsnamn: SIGNED
 
@@ -44,7 +44,7 @@ Sign yours: signedtwice.fun
 **Svar 1 – CA** (84/280)
 
 ```text
-CA: 2okQWG9xneA64kFDjnncRetSkNvUNhUFu5NLVxKupump
+CA: 7ALQPe9yHndwPUBS8tgJvj1KeZxKKCWsVp4HLkmfSYYJ
 
 This is the only $SIGNED contract.
 ```
@@ -66,7 +66,7 @@ What's on signedtwice.fun:
 
 ```text
 $SIGNED CA:
-2okQWG9xneA64kFDjnncRetSkNvUNhUFu5NLVxKupump
+7ALQPe9yHndwPUBS8tgJvj1KeZxKKCWsVp4HLkmfSYYJ
 
 A Solana launchpad where every coin carries two signatures, one of them post-quantum. No bridge, no new chain. Coins trade on Raydium and Axiom from the first block.
 
