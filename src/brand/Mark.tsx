@@ -18,7 +18,7 @@ export function Mark({ size = 28, className }: { size?: number; className?: stri
       </defs>
       <rect x="3" y="3" width="58" height="58" rx="16" fill={`url(#s${id})`} />
       {pts.map((y) =>
-        pts.map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3.6" style={{ fill: "var(--bg)" }} opacity={0.5} />),
+        pts.map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3.6" style={{ fill: "var(--bg)" }} opacity={0.9} />),
       )}
       <path d="M10 49c9 0 13-6 17-14s9-14 15-12c5 2 1 10-5 11" style={{ stroke: "var(--bg)" }} strokeWidth="4.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
